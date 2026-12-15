@@ -486,6 +486,7 @@ a { color: var(--magenta); }
   padding: 1.2em 1.4em;
   text-align: center;
 }
+.menu .svc-other { margin-top: 0; display: flex; flex-direction: column; justify-content: center; } /* 一覧の最後のマス */
 .svc-other h3 { font-size: 1.25em; color: var(--orange-deep); margin-bottom: 0.2em; font-weight: 900; }
 
 /* ---------- 季節の写真 ---------- */
