@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" rel="stylesheet" />
-<link rel="stylesheet" href="lp.css?v=13" />
+<link rel="stylesheet" href="lp.css?v=21" />
 <!-- Google 広告タグ -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18551840987"></script>
 <script>
@@ -39,6 +39,7 @@ gtag('config', 'AW-18551840987');
     <a href="#flow">ご依頼の流れ</a>
     <a href="#faq">よくある質問</a>
     <a class="jump__tel" href="#tel">電話で相談</a>
+    <a class="jump__camp" href="#campaign"><span class="ms" aria-hidden="true">celebration</span>キャンペーン</a>
   </div>
 </nav>
 
@@ -59,6 +60,94 @@ gtag('config', 'AW-18551840987');
         <span class="promise">全17種に対応</span>
         <span class="promise">秘密厳守</span>
       </div>
+    </div>
+  </section>
+
+  <!-- キャンペーン・イベントカレンダー -->
+  <section class="sec sec--plain" id="campaign">
+    <p class="sec-eyebrow">期間限定のおトク情報</p>
+    <h2 class="sec-title">キャンペーン</h2>
+
+    <div class="camps">
+      <!-- 1〜3月：清掃 -->
+      <article class="camp" data-from="1" data-to="3" data-soon="1">
+        <div class="camp__photos">
+          <img src="../assets/photos/cleaning.webp" alt="テーブルを布巾で拭き掃除するスタッフ" loading="lazy" />
+          <img class="photo-kitchen" src="../assets/photos/kitchen-cleaning.webp" alt="台所の水栓を磨くスタッフ" loading="lazy" />
+          <span class="camp__badge">期間限定</span>
+        </div>
+        <div class="camp__body">
+          <p class="camp__when">1月〜3月</p>
+          <h3 class="camp__ttl">清掃 強化月間</h3>
+          <p class="camp__off"><span class="nw">期間中は、</span><span class="nw">お掃除が<b class="off">1割引き</b></span></p>
+          <ul class="check">
+            <li><span class="nw">お部屋・キッチン・</span><span class="nw">水まわりのお掃除</span></li>
+            <li>退去後のお掃除</li>
+          </ul>
+          <p class="camp__fine"><span class="nw">※ 4月1日からの料金を元にした割引です。</span><span class="nw">3月31日までの作業が対象です。</span></p>
+          <div class="camp__btns">
+            <a class="btn-outline camp__more" href="campaign.html">詳細はこちら</a>
+            <a class="camp__tel" href="tel:0123259947"><span class="ms" aria-hidden="true">call</span><span><span class="nw">お電話でご相談</span> <span class="nw">0123-25-9947</span></span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4〜7月：墓石磨き月間（次回予告） -->
+      <article class="camp camp--next" data-from="4" data-to="7">
+        <div class="camp__photos camp__photos--one">
+          <img src="../assets/photos/grave-care.webp" alt="布で墓石を拭き掃除するスタッフ" loading="lazy" />
+          <span class="camp__badge camp__badge--next">次回予告</span>
+        </div>
+        <div class="camp__body">
+          <img class="mascot__img" src="../assets/ezosuke-mascot.png" alt="えぞ助のマスコット" width="340" height="411" loading="lazy" />
+          <p class="mascot__say">お見逃しなく！</p>
+          <div class="camp__text">
+            <p class="camp__when">4月〜7月</p>
+            <h3 class="camp__ttl">墓石磨き月間</h3>
+            <p><span class="nw">薬品を使ったカビ取りと洗浄で、</span><span class="nw">墓石をきれいに磨きます。</span><span class="nw">大理石やタイルなども</span><span class="nw">お任せください。</span></p>
+            <a class="camp__tel" href="tel:0123259947"><span class="ms" aria-hidden="true">call</span><span><span class="nw">お電話でご相談</span> <span class="nw">0123-25-9947</span></span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- イベントカレンダー -->
+    <div class="evcal" id="evcal">
+      <div class="evcal__head">
+        <h3 class="evcal__ttl">イベントカレンダー</h3>
+        <p class="evcal__span">2026年12月〜2027年11月</p>
+      </div>
+      <div class="evcal__grid">
+        <div class="ev ev--months">
+          <span class="ev__name"></span>
+          <div class="ev__track"><span>12<small>月</small></span><span>1<small>月</small></span><span>2<small>月</small></span><span>3<small>月</small></span><span>4<small>月</small></span><span>5<small>月</small></span><span>6<small>月</small></span><span>7<small>月</small></span><span>8<small>月</small></span><span>9<small>月</small></span><span>10<small>月</small></span><span>11<small>月</small></span></div>
+        </div>
+        <div class="ev ev--camp">
+          <span class="ev__name"><span class="ms" aria-hidden="true">celebration</span><span>清掃 強化月間</span></span>
+          <div class="ev__track"><span class="ev__bar" style="grid-column: 2 / 5">1月〜3月</span></div>
+        </div>
+        <div class="ev ev--camp ev--next">
+          <span class="ev__name"><span class="ms" aria-hidden="true">celebration</span><span>墓石磨き月間</span></span>
+          <div class="ev__track"><span class="ev__bar" style="grid-column: 5 / 9">4月〜7月</span></div>
+        </div>
+        <div class="ev">
+          <span class="ev__name"><span class="ms" aria-hidden="true">ac_unit</span><span>除雪・雪下ろし</span></span>
+          <div class="ev__track"><span class="ev__bar" style="grid-column: 1 / 4">12月〜2月</span></div>
+        </div>
+        <div class="ev">
+          <span class="ev__name"><span class="ms" aria-hidden="true">cleaning_services</span><span>退去後のお掃除</span></span>
+          <div class="ev__track"><span class="ev__bar" style="grid-column: 3 / 6">2月〜4月</span></div>
+        </div>
+        <div class="ev">
+          <span class="ev__name"><span class="ms" aria-hidden="true">temple_buddhist</span><span><span class="nw">お墓掃除・</span><span class="nw">お墓参り代行</span></span></span>
+          <div class="ev__track"><span class="ev__bar" style="grid-column: 5 / 13">4月〜11月</span></div>
+        </div>
+        <div class="ev">
+          <span class="ev__name"><span class="ms" aria-hidden="true">grass</span><span>草刈</span></span>
+          <div class="ev__track"><span class="ev__bar" style="grid-column: 6 / 11">5月〜9月</span></div>
+        </div>
+      </div>
+      <p class="evcal__note">そのほかのサービスは、一年を通してお受けしています。</p>
     </div>
   </section>
 
@@ -514,8 +603,9 @@ gtag('config', 'AW-18551840987');
     var y = window.pageYOffset;
     nav.classList.toggle("is-on", y > 160);
     var line = y + window.innerHeight * 0.35;
-    var idx = -1;
-    targets.forEach(function (t, i) { if (t && t.offsetTop <= line) idx = i; });
+    var idx = -1, best = -1;
+    /* メニューの並びとページの並びが違っても、いま見ている欄を選ぶ */
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= line && t.offsetTop > best) { best = t.offsetTop; idx = i; } });
     if (idx === current) return;
     current = idx;
     links.forEach(function (a, i) { a.classList.toggle("is-current", i === idx); });
@@ -529,10 +619,39 @@ gtag('config', 'AW-18551840987');
   update();
 })();
 
+/* キャンペーンの状態表示と、イベントカレンダーの「今月」 */
+(function () {
+  var i = (new Date().getMonth() + 1) % 12; /* 12月=0、1月=1 … 11月=11 */
+  var wrap = document.querySelector(".camps");
+  if (wrap) {
+    var shown = 0;
+    Array.prototype.forEach.call(wrap.querySelectorAll(".camp"), function (card) {
+      var from = +card.getAttribute("data-from"), to = +card.getAttribute("data-to");
+      var badge = card.querySelector(".camp__badge");
+      if (i > to) { card.hidden = true; return; } /* 終わった月間は出さない */
+      shown++;
+      if (i >= from) {
+        badge.textContent = "開催中";
+        badge.classList.remove("camp__badge--next");
+        card.classList.add("is-now"); /* 予告だったカードに電話ボタンを出す */
+      } else if (card.getAttribute("data-soon") && i + 1 === from) {
+        badge.textContent = from + "月スタート";
+      }
+    });
+    if (shown === 1) wrap.classList.add("is-single");
+    if (!shown) wrap.hidden = true;
+  }
+  var cal = document.getElementById("evcal");
+  if (!cal) return;
+  cal.style.setProperty("--now", i + 1);
+  var cell = cal.querySelectorAll(".ev--months .ev__track > span")[i];
+  if (cell) cell.classList.add("is-now");
+})();
+
 (function () {
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var sel = ".sec-eyebrow, .sec-title, .band__lead, .hero__lead > *, .worry li, .worry__arrow, .answer, .docchi, .branch__col, .maigo, .split__photo, .split__text, .tile, .item, .svc-other, .season-title, .gallery figure, .free-combo, .plan, .btn-row, .reason, .price-table, .fine-print, .fstep, .farrow, .faq details, .cta__title, .cta__card";
+  var sel = ".sec-eyebrow, .sec-title, .band__lead, .hero__lead > *, .camp, .evcal, .worry li, .worry__arrow, .answer, .docchi, .branch__col, .maigo, .split__photo, .split__text, .tile, .item, .svc-other, .season-title, .gallery figure, .free-combo, .plan, .btn-row, .reason, .price-table, .fine-print, .fstep, .farrow, .faq details, .cta__title, .cta__card";
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;

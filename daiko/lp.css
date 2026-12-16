@@ -39,7 +39,7 @@ body {
   color: var(--ink);
   background-color: var(--body-bg);
   line-height: 1.85;
-  padding-bottom: 6.4em;
+  padding-bottom: 3.6em;
   -webkit-font-smoothing: antialiased;
   /* 日本語を文節の切れ目で改行する（対応ブラウザのみ。非対応は .nw で補う） */
   line-break: strict;
@@ -66,7 +66,7 @@ p { text-wrap: pretty; }
 .jump.is-on { transform: translateY(0); }
 .jump__inner {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start; /* 中央寄せは両端の自動余白で行う（はみ出しても左端が切れない） */
   gap: 0.5em;
   padding: 0.55em clamp(12px, 3vw, 60px);
   overflow-x: auto;
@@ -74,6 +74,8 @@ p { text-wrap: pretty; }
   scrollbar-width: none;
 }
 .jump__inner::-webkit-scrollbar { display: none; }
+.jump__inner > :first-child { margin-left: auto; }
+.jump__inner > :last-child { margin-right: auto; }
 .jump a {
   flex: 0 0 auto;
   color: var(--ink);
@@ -88,6 +90,30 @@ p { text-wrap: pretty; }
 .jump a:hover, .jump a.is-current { background: var(--pink); color: var(--white); }
 .jump a.jump__tel { background: var(--orange); color: var(--white); }
 .jump a.jump__tel:hover { background: var(--orange-deep); }
+.jump a.jump__camp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  overflow: hidden;
+  background: var(--grad-docchi);
+  color: var(--white);
+}
+.jump a.jump__camp .ms { font-size: 1.25em; }
+.jump a.jump__camp:hover,
+.jump a.jump__camp.is-current { background: linear-gradient(90deg, var(--pink-deep), var(--orange-deep)); }
+/* 光がときどき横切る */
+.jump a.jump__camp::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 2em;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-200%) skewX(-18deg);
+  animation: shine 3.4s ease-in-out infinite;
+}
 
 body::before {
   content: "";
@@ -245,6 +271,204 @@ a { color: var(--magenta); }
   font-size: 0.95em;
   letter-spacing: 0.05em;
 }
+
+/* ---------- キャンペーン（ボタンを押した最初の画面に、マスコットまで収める） ---------- */
+#campaign { padding-top: 1.7em; scroll-margin-top: -1em; }
+#campaign .sec-eyebrow::after { margin: 0.35em auto 0.4em; }
+#campaign .sec-title { margin-bottom: 0.5em; }
+.camps {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4em;
+  text-align: left;
+}
+.camp {
+  display: flex;
+  flex-direction: column;
+  background: var(--tint-pink);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+.camp--next { background: var(--tint-orange); }
+.camp__photos {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--white);
+}
+.camp__photos--one { grid-template-columns: minmax(0, 1fr); }
+.camp__photos img { width: 100%; height: clamp(9em, 12vw, 9.8em); object-fit: cover; object-position: center 12%; }
+.camp__photos--one img { object-position: center 18%; }
+.camp__badge {
+  position: absolute; /* 写真の人の顔にかからない右下 */
+  right: 0.9em;
+  bottom: 0.9em;
+  background: var(--pink);
+  color: var(--white);
+  font-weight: 900;
+  font-size: 1.05em;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  border-radius: var(--r-pill);
+  padding: 0.15em 1.1em;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+.camp__badge--next { background: var(--dark); }
+.camp__body { flex: 1; padding: 1.3em clamp(1em, 2vw, 1.7em) 1.5em; }
+.camp__when {
+  font-weight: 900;
+  font-size: 1.15em;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--pink-deep);
+}
+.camp--next .camp__when { color: var(--orange-deep); }
+.camp__ttl { font-size: 1.55em; font-weight: 900; line-height: 1.4; letter-spacing: 0.02em; margin: 0.05em 0 0.35em; }
+.camp__off { font-size: 1.25em; font-weight: 900; line-height: 1.5; margin-bottom: 0.6em; }
+.camp__off .off { font-size: 1.5em; line-height: 1.2; color: var(--pink-deep); margin-left: 0.15em; }
+.camp__fine { margin-top: 0.7em; font-size: 0.8em; line-height: 1.6; color: var(--gray); }
+.camp__tel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.7em;
+  background: var(--pink);
+  color: var(--white);
+  font-weight: 900;
+  font-size: 1.05em;
+  line-height: 1.5;
+  border-radius: var(--r-pill);
+  padding: 0.5em 1.6em;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.camp__tel .ms { font-size: 1.2em; }
+.camp__tel:hover { background: var(--pink-deep); transform: translateY(-2px); }
+/* 「詳細はこちら」と電話のボタンは、同じ幅で縦に並べる */
+.camp__btns { display: grid; justify-content: start; gap: 0.6em; margin-top: 1em; }
+.camp__btns .camp__tel { justify-content: center; margin-top: 0; }
+.camp__btns .camp__more { font-size: 1.05em; font-weight: 900; line-height: 1.5; text-align: center; padding: calc(0.5em - 2px) 1.6em; }
+/* 予告のカードは、開催月になると電話ボタンが出る */
+.camp--next .camp__tel { display: none; background: var(--orange); }
+.camp--next .camp__tel:hover { background: var(--orange-deep); }
+.camp--next.is-now .camp__tel { display: inline-flex; }
+/* 月間が終わったカードは消え、残り1枚なら写真を左に置いて横いっぱいに */
+.camp[hidden], .camps[hidden] { display: none; }
+.camps.is-single { grid-template-columns: minmax(0, 1fr); }
+.camps.is-single .camp { flex-direction: row; }
+.camps.is-single .camp__photos { flex: 0 0 42%; min-height: 15em; }
+.camps.is-single .camp__photos--one img { position: absolute; inset: 0; height: 100%; }
+
+/* マスコットと吹き出し */
+.camp--next .camp__body {
+  display: grid;
+  grid-template-columns: minmax(0, 8.6em) minmax(12.8em, 1fr); /* 吹き出しの幅を先に確保し、足りない分はマスコットを縮める */
+  grid-template-rows: auto auto;
+  align-content: center; /* となりのカードが高いときも、上下の余白をそろえる */
+  grid-template-areas: "mascot say" "mascot text";
+  column-gap: 1.3em;
+  row-gap: 0.8em;
+}
+.mascot__img { grid-area: mascot; align-self: start; width: 100%; height: auto; transform-origin: 50% 95%; animation: hop 2.8s ease-in-out infinite; }
+.mascot__say {
+  grid-area: say;
+  justify-self: start;
+  align-self: start;
+  position: relative;
+  background: var(--white);
+  color: var(--orange-deep);
+  border: 3px solid var(--orange);
+  border-radius: 1.2em;
+  font-weight: 900;
+  font-size: 1.35em;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  padding: 0.3em 1em;
+  transform-origin: 0 100%;
+  animation: talk 3.6s ease-in-out infinite;
+}
+/* しっぽ（左下のマスコットへ向ける） */
+.mascot__say::after {
+  content: "";
+  position: absolute;
+  left: 1em;
+  bottom: -0.48em;
+  width: 0.9em;
+  height: 0.9em;
+  background: var(--white);
+  border-right: 3px solid var(--orange);
+  border-bottom: 3px solid var(--orange);
+  transform: skewX(-38deg) rotate(45deg);
+}
+.camp__text { grid-area: text; }
+
+/* ---------- イベントカレンダー ---------- */
+.evcal {
+  margin-top: 1.4em;
+  background: var(--cream);
+  border-radius: var(--r-lg);
+  padding: 1.5em clamp(1em, 2.2vw, 2em) 1.3em;
+  text-align: left;
+}
+.evcal__head { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 1em; margin-bottom: 1.1em; }
+.evcal__ttl { font-size: 1.35em; font-weight: 900; color: var(--magenta); letter-spacing: 0.03em; }
+.evcal__span { font-size: 0.88em; font-weight: 700; color: var(--gray); }
+.ev {
+  display: grid;
+  grid-template-columns: 13.5em minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.8em;
+}
+.ev__name { display: flex; align-items: center; gap: 0.45em; font-weight: 700; font-size: 0.95em; line-height: 1.35; }
+.ev__name .ms { flex: 0 0 auto; font-size: 1.35em; color: var(--gray); }
+.ev--camp .ev__name { font-weight: 900; }
+.ev--camp .ev__name .ms { color: var(--pink); }
+.ev--next .ev__name .ms { color: var(--orange); }
+.ev__track {
+  --w: calc(100% / 12);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  min-height: 2.9em;
+  /* 今月の帯（--now はスクリプトが入れる）と月の区切り線 */
+  background:
+    linear-gradient(90deg, transparent calc((var(--now, 99) - 1) * var(--w)), rgba(231, 115, 153, 0.16) 0 calc(var(--now, 99) * var(--w)), transparent 0),
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--w) - 1px), #E9DCCB calc(var(--w) - 1px) var(--w));
+}
+.ev:not(.ev--months) .ev__track { border-bottom: 1px solid #E9DCCB; }
+.ev__bar {
+  grid-row: 1;
+  margin: 0 4px;
+  background: #EBD3C2;
+  color: var(--ink);
+  border-radius: var(--r-pill);
+  font-size: 0.86em;
+  font-weight: 700;
+  line-height: 1.5;
+  padding: 0.28em 0.5em;
+  text-align: center;
+  white-space: nowrap;
+}
+.ev--camp .ev__bar { background: var(--grad-docchi); color: var(--white); font-weight: 900; font-size: 1em; }
+.ev--next .ev__bar { background: linear-gradient(90deg, #EE9D69, var(--orange-deep)); }
+.ev--months .ev__track { min-height: 2.2em; background: none; }
+.ev--months .ev__track > span { position: relative; text-align: center; font-weight: 700; font-size: 0.95em; line-height: 1.5; }
+.ev--months small { font-size: 0.75em; }
+.ev--months .is-now { background: var(--pink); color: var(--white); border-radius: 0.6em 0.6em 0 0; align-self: end; padding: 0.15em 0; }
+.ev--months .is-now::before {
+  content: "今月";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translateX(-50%);
+  color: var(--pink-deep);
+  font-size: 0.75em;
+  font-weight: 900;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.evcal__note { margin-top: 0.9em; font-size: 0.85em; color: var(--gray); }
 
 /* ---------- お困りごとチェックリスト ---------- */
 .hl {
@@ -662,6 +886,88 @@ a { color: var(--magenta); }
   max-width: 46em;
 }
 
+/* ---------- 強化月間の詳細ページ（campaign.html） ---------- */
+/* 左に見出しと写真、右に料金表。開いた最初の画面に料金表が収まるように置く */
+.sec--cprice { padding-top: clamp(1.5em, 2.4vw, 2.3em); }
+.cprice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-rows: auto minmax(12em, 1fr);
+  grid-template-areas: "lead body" "photo body";
+  gap: 1.3em clamp(1.2em, 2.4vw, 2.2em);
+  text-align: left;
+}
+.cprice__lead { grid-area: lead; }
+.cprice__lead .sec-eyebrow::after { margin: 0.45em 0 0.6em; }
+.cprice__lead .sec-title { margin-bottom: 0.35em; }
+.cprice__photo { grid-area: photo; position: relative; border-radius: var(--r-md); overflow: hidden; }
+.cprice__photo img, .work__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.cprice__body { grid-area: body; }
+.camp__photos .photo-kitchen, .cprice__photo .photo-kitchen { object-position: 80% 35%; } /* 台所を磨くスタッフ */
+.cprice__ttl { font-size: 1.5em; font-weight: 900; color: var(--magenta); line-height: 1.4; letter-spacing: 0.03em; margin-bottom: 0.45em; }
+.cprice .price-table, .cprice .fine-print { max-width: none; }
+.cprice .price-table th, .cprice .price-table td { padding: 0.55em 1.3em; }
+.cprice .price-table td:last-child { width: 1%; }
+.cprice .fine-print { margin-top: 1em; }
+.cprice .fine-print li { text-wrap: pretty; }
+.cprice__lead .off { font-size: 1.3em; color: var(--pink-deep); margin: 0 0.1em; }
+.cprice__ttl small { font-size: 0.62em; font-weight: 700; }
+/* 左から、お掃除の内容・単位・強化月間の料金・4月1日からの料金 */
+.cprice .price-table--camp th, .cprice .price-table--camp td { padding: 0.48em 1em; vertical-align: middle; }
+.cprice .price-table--camp thead th { line-height: 1.4; letter-spacing: 0.02em; }
+.cprice .price-table--camp thead .is-now, .cprice .price-table--camp thead .is-later { text-align: right; font-size: 0.86em; }
+.cprice .price-table--camp thead .is-now { background: var(--pink-deep); }
+.cprice .price-table--camp thead .is-now b { display: block; font-size: 1.5em; font-weight: 900; line-height: 1.25; }
+.cprice .price-table--camp tbody th { background: none; color: inherit; font-weight: 700; letter-spacing: 0; line-height: 1.5; text-align: left; }
+.cprice .price-table--camp tbody tr > * { border-bottom: 1px solid #F0E6DA; }
+.cprice .price-table--camp tbody:last-child tr:last-child > *, .cprice .price-table--camp tbody:last-child th { border-bottom: none; }
+.cprice .price-table--camp .unit { font-size: 0.9em; font-weight: 500; line-height: 1.5; color: var(--gray); white-space: nowrap; }
+.cprice .price-table--camp td.is-now { width: 1%; background: var(--tint-pink); color: var(--pink-deep); font-size: 1.28em; font-weight: 900; line-height: 1.3; text-align: right; white-space: nowrap; }
+.cprice .price-table--camp td.is-later { width: 1%; color: var(--ink); font-weight: 500; text-align: right; white-space: nowrap; }
+
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2em; text-align: left; }
+.work { background: var(--tint-pink); border-radius: var(--r-lg); padding: 1.4em clamp(1em, 2.2vw, 1.8em) 1.5em; }
+.work__head { display: flex; align-items: center; gap: 0.55em; margin-bottom: 0.9em; }
+.work__head h3 { font-size: 1.15em; font-weight: 900; line-height: 1.4; }
+.work__icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75em;
+  height: 1.75em;
+  font-size: 1.5em;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--pink);
+}
+.work__steps { list-style: none; counter-reset: step; display: grid; gap: 0.6em; }
+.work__steps li { counter-increment: step; position: relative; padding-left: 2.1em; font-size: 0.95em; font-weight: 500; line-height: 1.65; }
+.work__steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.05em;
+  width: 1.65em;
+  height: 1.65em;
+  border-radius: 50%;
+  background: var(--pink);
+  color: var(--white);
+  font-size: 0.92em;
+  font-weight: 900;
+  line-height: 1.65em;
+  text-align: center;
+}
+.work__note { margin-top: 0.9em; font-size: 0.85em; color: var(--gray); }
+/* 買取は、写真を左に置いて横いっぱいに */
+.work--buy { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.2em, 2.4vw, 2.2em); align-items: center; background: var(--tint-orange); }
+.work__photo { align-self: stretch; position: relative; min-height: 14em; border-radius: var(--r-md); overflow: hidden; }
+.work__photo img { object-position: 62% 30%; }
+.work--buy .work__icon { color: var(--orange); }
+.work--buy .work__steps li::before { background: var(--orange); }
+.btn-outline--back::before { content: "‹　"; font-weight: 900; }
+.btn-outline.btn-outline--back::after { content: none; }
+
 /* ---------- 流れ ---------- */
 .flow {
   display: flex;
@@ -775,7 +1081,7 @@ a { color: var(--magenta); }
   align-items: center;
   gap: 1em;
   background: var(--pink);
-  padding: 1.5em clamp(16px, 3vw, 60px);
+  padding: 0.5em clamp(16px, 3vw, 60px);
   z-index: 50;
   box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.15);
 }
@@ -783,10 +1089,11 @@ a { color: var(--magenta); }
   background: var(--white);
   color: var(--ink);
   font-weight: 700;
-  padding: 0.32em 1.4em;
+  padding: 0.3em 1.4em;
   border-radius: var(--r-pill);
   white-space: nowrap;
   font-size: 0.92em;
+  line-height: 1.4;
 }
 .sticky-bar__tel {
   flex: 1;
@@ -796,15 +1103,15 @@ a { color: var(--magenta); }
   gap: 0.8em;
   color: var(--white);
   font-weight: 900;
-  font-size: 1.5em;
+  font-size: 1.2em;
   letter-spacing: 0.04em;
   text-decoration: none;
   text-align: center;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 .sticky-bar__num { white-space: nowrap; font-size: 1.15em; }
 .maigo__txt { text-align: center; }
-.sticky-bar__arrow { font-size: 1.25em; font-weight: 900; }
+.sticky-bar__arrow { font-size: 1.25em; font-weight: 900; line-height: 1; }
 .sticky-bar__tel:hover { opacity: 0.9; }
 
 /* ---------- アニメーション ---------- */
@@ -832,6 +1139,32 @@ a { color: var(--magenta); }
   from { transform: translateY(100%); }
   to { transform: translateY(0); }
 }
+@keyframes shine {
+  0%, 60% { transform: translateX(-200%) skewX(-18deg); }
+  85%, 100% { transform: translateX(900%) skewX(-18deg); }
+}
+/* マスコットがぴょんと跳ねる */
+@keyframes hop {
+  0%, 46%, 100% { transform: translateY(0) rotate(0) scale(1, 1); }
+  4% { transform: translateY(0) rotate(0) scale(1.04, 0.95); }
+  14% { transform: translateY(-9%) rotate(-4deg) scale(0.98, 1.03); }
+  24% { transform: translateY(0) rotate(0) scale(1.04, 0.96); }
+  32% { transform: translateY(-4%) rotate(3deg) scale(1, 1); }
+  40% { transform: translateY(0) rotate(0) scale(1.02, 0.98); }
+}
+/* 吹き出しがしゃべるように揺れる */
+@keyframes talk {
+  0%, 44%, 100% { transform: rotate(0) scale(1); }
+  8% { transform: rotate(-2.5deg) scale(1.06); }
+  16% { transform: rotate(1.5deg) scale(1.03); }
+  24% { transform: rotate(-2deg) scale(1.06); }
+  32% { transform: rotate(1deg) scale(1.02); }
+}
+/* カレンダーの帯が左から伸びる */
+@keyframes grow {
+  from { clip-path: inset(0 100% 0 0 round 999px); }
+  to { clip-path: inset(0 0 0 0 round 999px); }
+}
 
 /* スクロールで現れる（JSが .reveal を付けたものだけ隠す） */
 .reveal {
@@ -843,6 +1176,14 @@ a { color: var(--magenta); }
 .answer.reveal { transform: scale(0.85); }
 .answer.reveal.is-in { transform: none; }
 .worry li.is-in .ms { animation: pop 0.55s 0.25s both; }
+.camp--next.is-in .mascot__say { animation: pop 0.6s 0.5s both, talk 3.6s 1.5s ease-in-out infinite; }
+.evcal.is-in .ev__bar { animation: grow 0.9s both cubic-bezier(0.2, 0.7, 0.2, 1); }
+.evcal.is-in .ev:nth-child(2) .ev__bar { animation-delay: 0.25s; }
+.evcal.is-in .ev:nth-child(3) .ev__bar { animation-delay: 0.4s; }
+.evcal.is-in .ev:nth-child(4) .ev__bar { animation-delay: 0.55s; }
+.evcal.is-in .ev:nth-child(5) .ev__bar { animation-delay: 0.65s; }
+.evcal.is-in .ev:nth-child(6) .ev__bar { animation-delay: 0.75s; }
+.evcal.is-in .ev:nth-child(7) .ev__bar { animation-delay: 0.85s; }
 
 /* 写真のホバー拡大 */
 .tile img, .branch__photo { transition: transform 0.6s ease; }
@@ -868,11 +1209,27 @@ a { color: var(--magenta); }
 }
 
 /* ---------- 中間幅 ---------- */
+@media (max-width: 1180px) {
+  .works { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1100px) {
   .menu, .tiles { grid-template-columns: repeat(2, 1fr); }
   .sticky-bar__label { display: none; }
   .flow { flex-wrap: wrap; gap: 1.6em 0.5em; }
   .fstep { flex: 1 1 14em; }
+  .jump__inner { gap: 0.4em; padding-left: 12px; padding-right: 12px; }
+  .jump a { font-size: 0.88em; padding: 0.3em 0.85em; }
+  .camp--next .camp__body { grid-template-columns: 5.8em minmax(0, 1fr); grid-template-areas: "mascot say" "text text"; grid-template-rows: auto auto; column-gap: 0.7em; align-content: start; }
+  .mascot__say { align-self: center; font-size: 1.05em; letter-spacing: 0; padding: 0.3em 0.75em; white-space: nowrap; }
+  .camp__btns .camp__tel, .camp__btns .camp__more { font-size: min(1.05em, 2.1vw); padding-left: 0.8em; padding-right: 0.8em; }
+  .ev { grid-template-columns: 11.5em minmax(0, 1fr); }
+  .cprice { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "lead" "body" "photo"; }
+  .cprice__photo { min-height: 18em; }
+}
+
+/* タブレットを縦にした幅。料金の3枚が右にはみ出さない大きさにする */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .plan__price { font-size: 1.45vw; }
 }
 
 /* ---------- 狭い画面 ---------- */
@@ -891,11 +1248,50 @@ a { color: var(--magenta); }
   .tiles.tiles--3 { grid-template-columns: 1fr; }
   .menu.menu--8 { grid-template-columns: 1fr; }
   .tile figcaption { font-size: 0.82em; padding: 1.4em 0.6em 0.5em; }
-  .sticky-bar { padding: 0.55em 12px; }
-  .sticky-bar__tel { flex-direction: column; gap: 0; font-size: 1em; line-height: 1.35; }
-  .sticky-bar__num { font-size: 1.65em; }
+  .sticky-bar { padding: 0.35em 12px; }
+  .sticky-bar__tel { gap: 0.55em; font-size: 0.8em; line-height: 1.3; }
+  .sticky-bar__num { font-size: 1.55em; }
   .jump__inner { justify-content: flex-start; gap: 0.4em; padding: 0.5em 10px; }
   .jump a { font-size: 0.88em; padding: 0.3em 0.9em; }
+  .camps { grid-template-columns: 1fr; gap: 1.1em; }
+  .camps.is-single .camp { flex-direction: column; }
+  .camps.is-single .camp__photos { flex: none; min-height: 0; }
+  .camps.is-single .camp__photos--one img { position: static; height: 10.5em; }
+  .camp__photos img { height: 8.5em; }
+  .camp__photos--one img { height: 10.5em; }
+  .camp__badge { font-size: 0.95em; right: 0.7em; bottom: 0.7em; }
+  .camp__body { padding: 1em 1em 1.2em; }
+  .camp__ttl { font-size: 1.35em; }
+  .camp__off { font-size: 1.12em; }
+  .camp__tel { border-radius: 1.6em; padding: 0.5em 1.3em; }
+  .camp__btns .camp__tel, .camp__btns .camp__more { font-size: min(1.05em, 4.25vw); padding: 0.7em 0.8em; }
+  .camp__btns .camp__more { padding: calc(0.7em - 2px) 0.8em; }
+  .cprice { gap: 1em; }
+  .cprice__lead { text-align: center; }
+  .cprice__lead .sec-eyebrow::after { margin: 0.4em auto 0.5em; }
+  .cprice__photo, .work__photo { min-height: 12em; }
+  .cprice__photo img { object-position: 11% 30%; }                  /* 台所を磨くスタッフ */
+  .work__photo img { object-position: 42% 30%; }                    /* タンスを積む2人 */
+  .work--buy { grid-template-columns: minmax(0, 1fr); }
+  .cprice__ttl { font-size: 1.3em; }
+  .cprice .price-table th, .cprice .price-table td { padding: 0.6em 0.7em; }
+  .cprice .price-table td.price-table__txt { white-space: normal; }
+  .cprice .price-table--camp { font-size: min(1em, 4vw); } /* 幅の狭いスマホでも4列が収まる大きさ */
+  .cprice .price-table--camp th, .cprice .price-table--camp td { padding: 0.65em 0.5em; }
+  .cprice .price-table--camp .unit { white-space: normal; }
+  .cprice .price-table--camp tbody th { font-size: 0.95em; }
+  .cprice .price-table--camp td.is-now { font-size: 1.16em; }
+  .cprice .price-table--camp td.is-later { font-size: 0.92em; }
+  .work { padding: 1.2em 1em 1.3em; }
+  .evcal { padding: 1.2em 0.8em 1.1em; }
+  .ev { grid-template-columns: minmax(0, 1fr); row-gap: 0.1em; }
+  .ev:not(.ev--months) { margin-top: 0.55em; }
+  .ev--months .ev__name { display: none; }
+  .ev--months small { display: none; }
+  .ev__track { min-height: 2em; }
+  .ev--months .ev__track { min-height: 1.6em; }
+  .ev__bar { font-size: 0.7em; margin: 0 2px; padding: 0.25em 0.1em; }
+  .ev--camp .ev__bar { font-size: 0.78em; }
   .promise-row { gap: 0.4em; }
   .promise { font-size: 0.78em; padding: 0.2em 0.75em; letter-spacing: 0; }
   .maigo__tel { border-radius: 1.6em; padding: 0.5em 1.2em; }
