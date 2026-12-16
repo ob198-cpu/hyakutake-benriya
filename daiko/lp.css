@@ -204,6 +204,15 @@ a { color: var(--magenta); }
   transition: opacity 0.9s ease, transform 4.2s ease-out;
 }
 .hero__photo img.is-active { opacity: 1; transform: scale(1); }
+/* 横長の写真2枚。画面が細長いときも、人物が途中で切れない位置に合わせる */
+.hero__photo .hero__truck { object-position: 62% 30%; }
+.hero__photo .hero__kitchen { object-position: 50% 30%; }
+@media (max-aspect-ratio: 23/20) {
+  .hero__photo .hero__truck { object-position: 42% 30%; }                /* タンスを積む2人 */
+}
+@media (max-width: 860px) and (max-aspect-ratio: 23/20) {
+  .hero__photo .hero__kitchen { object-position: 10% 30%; }              /* 台所を磨くスタッフ */
+}
 
 .pill-label {
   display: inline-block;
