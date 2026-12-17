@@ -877,6 +877,10 @@ a { color: var(--magenta); }
 .price-table th:last-child { text-align: right; }
 .price-table td:last-child { text-align: right; font-weight: 900; color: var(--magenta); white-space: nowrap; }
 .price-table tr:last-child td { border-bottom: none; }
+.price-table .pl { display: block; }
+.price-table .pl i { font-style: normal; font-size: 0.82em; font-weight: 500; color: var(--gray); margin-right: 0.7em; }
+/* 2027年4月1日に替わる部分（is-apr は、各ページの先頭のスクリプトが付ける） */
+html:not(.is-apr) .from-apr, html.is-apr .until-mar { display: none !important; }
 .fine-print {
   list-style: none;
   margin: 1.4em auto 0;
@@ -924,6 +928,9 @@ a { color: var(--magenta); }
 .cprice .price-table--camp .unit { font-size: 0.9em; font-weight: 500; line-height: 1.5; color: var(--gray); white-space: nowrap; }
 .cprice .price-table--camp td.is-now { width: 1%; background: var(--tint-pink); color: var(--pink-deep); font-size: 1.28em; font-weight: 900; line-height: 1.3; text-align: right; white-space: nowrap; }
 .cprice .price-table--camp td.is-later { width: 1%; color: var(--ink); font-weight: 500; text-align: right; white-space: nowrap; }
+/* 4月1日からは料金が1列だけになるので、はっきり見せる */
+.is-apr .cprice .price-table--camp thead .is-later { font-size: 1em; }
+.is-apr .cprice .price-table--camp td.is-later { width: 34%; background: var(--tint-pink); color: var(--pink-deep); font-size: 1.28em; font-weight: 900; line-height: 1.3; }
 
 .works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2em; text-align: left; }
 .work { background: var(--tint-pink); border-radius: var(--r-lg); padding: 1.4em clamp(1em, 2.2vw, 1.8em) 1.5em; }
@@ -1282,6 +1289,10 @@ a { color: var(--magenta); }
   .cprice .price-table--camp tbody th { font-size: 0.95em; }
   .cprice .price-table--camp td.is-now { font-size: 1.16em; }
   .cprice .price-table--camp td.is-later { font-size: 0.92em; }
+  .is-apr .cprice .price-table--camp td.is-later { font-size: 1.16em; }
+  .price-wrap .price-table { font-size: min(1em, 4.6vw); }
+  .price-table th, .price-table td { padding: 0.75em 0.9em; }
+  .price-table .pl i { display: block; margin-right: 0; line-height: 1.5; }
   .work { padding: 1.2em 1em 1.3em; }
   .evcal { padding: 1.2em 0.8em 1.1em; }
   .ev { grid-template-columns: minmax(0, 1fr); row-gap: 0.1em; }

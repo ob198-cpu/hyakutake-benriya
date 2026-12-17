@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@48,400,1,0" rel="stylesheet" />
-<link rel="stylesheet" href="lp.css?v=21" />
+<link rel="stylesheet" href="lp.css?v=22" />
 <!-- Google 広告タグ -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18551840987"></script>
 <script>
@@ -17,6 +17,10 @@ window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'AW-18551840987');
+</script>
+<script>
+/* 2027年4月1日（日本時間）からは、強化月間のあとの料金を出す（campaign.html と同じ） */
+if (new Date() >= new Date("2027-04-01T00:00:00+09:00")) document.documentElement.classList.add("is-apr");
 </script>
 </head>
 <body>
@@ -70,7 +74,7 @@ gtag('config', 'AW-18551840987');
 
     <div class="camps">
       <!-- 1〜3月：清掃 -->
-      <article class="camp" data-from="1" data-to="3" data-soon="1">
+      <article class="camp" data-from="1" data-to="3" data-soon="1" data-end="2027-03-31">
         <div class="camp__photos">
           <img src="../assets/photos/cleaning.webp" alt="テーブルを布巾で拭き掃除するスタッフ" loading="lazy" />
           <img class="photo-kitchen" src="../assets/photos/kitchen-cleaning.webp" alt="台所の水栓を磨くスタッフ" loading="lazy" />
@@ -93,7 +97,7 @@ gtag('config', 'AW-18551840987');
       </article>
 
       <!-- 4〜7月：墓石磨き月間（次回予告） -->
-      <article class="camp camp--next" data-from="4" data-to="7">
+      <article class="camp camp--next" data-from="4" data-to="7" data-end="2027-07-31">
         <div class="camp__photos camp__photos--one">
           <img src="../assets/photos/grave-care.webp" alt="布で墓石を拭き掃除するスタッフ" loading="lazy" />
           <span class="camp__badge camp__badge--next">次回予告</span>
@@ -462,7 +466,10 @@ gtag('config', 'AW-18551840987');
       <table class="price-table">
         <tr><th>サービス</th><th>料金</th></tr>
         <tr><td><span class="nw">基本料金</span><span class="nw">（1時間あたり）</span></td><td>3,300円〜</td></tr>
-        <tr><td><span class="nw">お掃除・</span><span class="nw">片付けサービス</span></td><td>5,500円〜</td></tr>
+        <tr class="from-apr"><td><span class="nw">お部屋・</span><span class="nw">キッチンなどの</span><span class="nw">お掃除</span></td><td><span class="pl"><i>初回1時間</i>5,500円</span><span class="pl"><i>以降30分ごと</i>1,650円</span></td></tr>
+        <tr class="from-apr"><td><span class="nw">浴室の</span><span class="nw">お掃除</span></td><td><span class="pl"><i>1か所</i>13,500円</span></td></tr>
+        <tr class="from-apr"><td><span class="nw">退去後の</span><span class="nw">お掃除</span></td><td><span class="pl"><i>1K</i>18,000円</span><span class="pl"><i>1LDK</i>25,000円</span></td></tr>
+        <tr><td><span class="nw until-mar">お掃除・</span><span class="nw">片付けサービス</span></td><td>5,500円〜</td></tr>
         <tr><td><span class="nw">不用品・</span><span class="nw">粗大ゴミの片付け</span></td><td>お見積もり</td></tr>
         <tr><td><span class="nw">除雪・雪かき・</span><span class="nw">屋根の雪下ろし</span></td><td>5,500円〜</td></tr>
         <tr><td><span class="nw">パソコンサポート・</span><span class="nw">ホームページ制作</span></td><td>お見積もり</td></tr>
@@ -472,8 +479,10 @@ gtag('config', 'AW-18551840987');
     <ul class="fine-print">
       <li>※ 表示はすべて税込価格です。</li>
       <li>※ 出張費・資材費・作業内容に応じた費用が別途かかる場合があります。</li>
+      <li class="from-apr">※ ただし、お部屋・キッチンなどのお掃除の料金には、出張費を含みます（篠路から車で20分以内）。それ以外の地域は別途お見積もりします。</li>
       <li>※ お見積もりの後でキャンセルされても料金はかかりません。</li>
     </ul>
+    <div class="btn-row from-apr"><a class="btn-outline" href="campaign.html">お掃除の料金と実施内容</a></div>
   </section>
 
   <!-- 流れ（フローチャート） -->
@@ -628,7 +637,8 @@ gtag('config', 'AW-18551840987');
     Array.prototype.forEach.call(wrap.querySelectorAll(".camp"), function (card) {
       var from = +card.getAttribute("data-from"), to = +card.getAttribute("data-to");
       var badge = card.querySelector(".camp__badge");
-      if (i > to) { card.hidden = true; return; } /* 終わった月間は出さない */
+      var over = new Date() > new Date(card.getAttribute("data-end") + "T23:59:59+09:00");
+      if (over || i > to) { card.hidden = true; return; } /* 終わった月間は出さない（次の年にも戻さない） */
       shown++;
       if (i >= from) {
         badge.textContent = "開催中";
