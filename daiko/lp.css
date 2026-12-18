@@ -908,6 +908,7 @@ html:not(.is-apr) .from-apr, html.is-apr .until-mar { display: none !important; 
 .cprice__photo img, .work__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
 .cprice__body { grid-area: body; }
 .camp__photos .photo-kitchen, .cprice__photo .photo-kitchen { object-position: 80% 35%; } /* 台所を磨くスタッフ */
+.cprice__photo .photo-spring { object-position: 55% 40%; } /* 4月1日からの写真（窓の外が春） */
 .cprice__ttl { font-size: 1.5em; font-weight: 900; color: var(--magenta); line-height: 1.4; letter-spacing: 0.03em; margin-bottom: 0.45em; }
 .cprice .price-table, .cprice .fine-print { max-width: none; }
 .cprice .price-table th, .cprice .price-table td { padding: 0.55em 1.3em; }
