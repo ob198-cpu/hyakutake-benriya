@@ -233,11 +233,18 @@ a { color: var(--magenta); }
 /* 横長の写真2枚。画面が細長いときも、人物が途中で切れない位置に合わせる */
 .hero__photo .hero__truck { object-position: 62% 30%; }
 .hero__photo .hero__kitchen { object-position: 50% 30%; }
+.hero__photo .hero__truck-spring { object-position: 50% 30%; }        /* 4月1日からの写真（雪のない季節） */
+.hero__photo .hero__kitchen-spring { object-position: 45% 30%; }
 @media (max-aspect-ratio: 23/20) {
   .hero__photo .hero__truck { object-position: 42% 30%; }                /* タンスを積む2人 */
+  .hero__photo .hero__truck-spring { object-position: 35% 30%; }         /* タンスを積む2人 */
 }
 @media (max-width: 860px) and (max-aspect-ratio: 23/20) {
   .hero__photo .hero__kitchen { object-position: 10% 30%; }              /* 台所を磨くスタッフ */
+  .hero__photo .hero__kitchen-spring { object-position: 0% 30%; }        /* 台所を磨くスタッフ（2人は入りきらない） */
+}
+@media (max-width: 340px) and (max-aspect-ratio: 23/20) {
+  .hero__photo .hero__kitchen-spring { object-position: 15% 30%; }       /* 幅の狭いスマホでも、台所を磨くスタッフが切れない位置 */
 }
 
 .pill-label {
