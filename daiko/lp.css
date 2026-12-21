@@ -716,8 +716,6 @@ a { color: var(--magenta); }
 }
 .menu--orange .tags { color: var(--orange-deep); }
 
-.menu.menu--8 { grid-template-columns: repeat(2, 1fr); }
-
 .svc-other {
   margin-top: 1.2em;
   background: var(--white);
@@ -726,7 +724,7 @@ a { color: var(--magenta); }
   padding: 1.2em 1.4em;
   text-align: center;
 }
-.menu .svc-other { margin-top: 0; display: flex; flex-direction: column; justify-content: center; } /* 一覧の最後のマス */
+.menu .svc-other { grid-column: 1 / -1; margin-top: 0; } /* 一覧の最後に、横いっぱいで置く */
 .svc-other h3 { font-size: 1.25em; color: var(--orange-deep); margin-bottom: 0.2em; font-weight: 900; }
 
 /* ---------- 季節の写真 ---------- */
@@ -841,7 +839,7 @@ a { color: var(--magenta); }
 .reason {
   background: var(--cream);
   border-radius: var(--r-lg);
-  padding: 2em 1.4em 1.4em;
+  padding: 2.5em 1.4em 1.7em;
   position: relative;
 }
 .reason__num {
@@ -860,8 +858,13 @@ a { color: var(--magenta); }
   font-weight: 900;
   font-size: 1.35em;
 }
-.reason h3 { font-size: 1.15em; font-weight: 900; margin-bottom: 0.45em; line-height: 1.6; }
-.reason p { text-align: left; font-size: 0.92em; }
+/* 3枚とも「印のことば・1行・2つの文」の同じ形にして、行数と始まりをそろえる */
+.reason h3 { font-size: 1.15em; font-weight: 900; margin-bottom: 0.5em; line-height: 1.6; }
+.reason h3 span { display: block; width: fit-content; margin: 0 auto; }
+.reason h3 .mark { margin-bottom: 0.2em; }
+.reason p { font-size: 0.92em; }
+.reason p > span { display: block; }
+.reason p > span + span { margin-top: 0.3em; }
 .mark { background: var(--magenta); color: var(--white); padding: 0.02em 0.3em; border-radius: 0.25em; }
 
 /* ---------- 料金表 ---------- */
@@ -1016,7 +1019,8 @@ html:not(.is-apr) .from-apr, html.is-apr .until-mar { display: none !important; 
 }
 .fstep__icon { font-size: 2.8em; color: var(--pink); display: block; margin: 0 auto 0.15em; }
 .fstep h3 { font-size: 1.05em; color: var(--ink); font-weight: 900; margin-bottom: 0.25em; }
-.fstep p { font-size: 0.88em; color: #444; }
+.fstep p { font-size: min(0.88em, 22px); color: #444; } /* カードの幅が広がらない大画面では、文字もそこで止める */
+.fstep p .nw { display: block; } /* 4枚とも、どの幅でも2行にする */
 .farrow {
   align-self: center;
   flex: 0 0 auto;
@@ -1242,6 +1246,22 @@ html:not(.is-apr) .from-apr, html.is-apr .until-mar { display: none !important; 
   .cprice__photo { min-height: 18em; }
 }
 
+/* 4枚が横に並ぶ幅では、どの画面でも文が2行に収まるだけの横幅をとる */
+@media (min-width: 1101px) {
+  .fstep { padding-left: 0.5em; padding-right: 0.5em; }
+}
+
+/* タブレットの幅では、流れの4枚を2枚ずつ2段に並べる */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .farrow:nth-child(4) { display: none; } /* 段の変わり目 */
+}
+
+/* 3枚を横に並べると文が細切れになる幅では、縦に並べる */
+@media (max-width: 1023px) {
+  .reason-list { grid-template-columns: 1fr; gap: 1.8em; }
+}
+
 /* タブレットを縦にした幅。料金の3枚が右にはみ出さない大きさにする */
 @media (min-width: 761px) and (max-width: 1100px) {
   .plan__price { font-size: 1.45vw; }
@@ -1261,7 +1281,6 @@ html:not(.is-apr) .from-apr, html.is-apr .until-mar { display: none !important; 
   .top__logo img { height: 3.9em; }
   .tiles { gap: 0.6em; }
   .tiles.tiles--3 { grid-template-columns: 1fr; }
-  .menu.menu--8 { grid-template-columns: 1fr; }
   .tile figcaption { font-size: 0.82em; padding: 1.4em 0.6em 0.5em; }
   .sticky-bar { padding: 0.35em 12px; }
   .sticky-bar__tel { gap: 0.55em; font-size: 0.8em; line-height: 1.3; }
@@ -1320,10 +1339,9 @@ html:not(.is-apr) .from-apr, html.is-apr .until-mar { display: none !important; 
   .btn-outline { white-space: nowrap; padding: 0.5em 1.3em; font-size: 0.98em; }
   .worry { padding: 0.5em 1em; }
   .worry li { padding: 0.7em 0; }
-  .menu, .worry, .reason-list, .faq, .gallery, .plan-area, .branch { grid-template-columns: 1fr; }
+  .menu, .worry, .faq, .gallery, .plan-area, .branch { grid-template-columns: 1fr; }
   .worry li:nth-last-child(2) { border-bottom: 2px dotted #EAD9C8; }
   .answer > span { font-size: 1em; letter-spacing: 0.02em; padding: 0.5em 0.9em; border-radius: 1.6em; }
-  .reason-list { gap: 1.8em; }
   .plan-area { gap: 1.8em; }
   .hero__photo { height: 13em; }
   .split { grid-template-columns: 1fr; gap: 1.2em; }
@@ -1343,4 +1361,14 @@ html:not(.is-apr) .from-apr, html.is-apr .until-mar { display: none !important; 
   }
   .plan__price strong { font-size: 2.4em; }
   .maigo__tel { font-size: 0.95em; padding: 0.45em 1.2em; }
+}
+
+/* 幅の狭いスマホでも、3つの印を1段に並べる */
+@media (max-width: 389px) {
+  .promise-row { gap: 0.3em; }
+  .promise { padding: 0.2em 0.45em; }
+}
+/* 1段に入らない幅では、長い1つを下の段の中央に置く */
+@media (max-width: 359px) {
+  .promise--wide { order: 1; }
 }

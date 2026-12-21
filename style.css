@@ -521,6 +521,7 @@ a { color: var(--green-700); }
 }
 
 .svc--wide { grid-column: 1 / -1; }
+.svc--last { grid-column: span 2; } /* 最後の段に空きマスを作らない */
 
 .svc h3 {
   font-size: 1.08rem;
@@ -675,6 +676,7 @@ a { color: var(--green-700); }
 
   .card-grid--3, .card-grid--2, .card-grid--4,
   .svc-grid, .bubble-grid { grid-template-columns: 1fr; }
+  .svc--last { grid-column: auto; }
 
   .header__logo img { height: 46px; }
   .header__company { display: none; }
